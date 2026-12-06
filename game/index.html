@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vowel Thief — a word-rescue caper</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- The cover: the story, the rules, the controls, and the start button. -->
+  <section id="screen-title" class="screen">
+    <div class="title-kicker">A WORD-RESCUE CAPER</div>
+    <h1>THE VOWEL<br>THIEF</h1>
+    <p class="tagline">The Vowel Thief has stolen every vowel from the dictionary.<br>Only you can put them back — one word at a time.</p>
+    <div class="howto">
+      <div class="howto-card">
+        <div class="howto-num">1</div>
+        <h3>READ THE CLUE</h3>
+        <p>Each word comes with a clue. The consonants are still there — the vowels are gone.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-num">2</div>
+        <h3>PLACE THE VOWELS</h3>
+        <p>Click a blank, then tap A E I O U — or just type the letter. You never type a whole word.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-num">3</div>
+        <h3>CATCH THE CASE</h3>
+        <p>10 words, 3 hearts, 30 seconds a word. Streaks pay extra. Hints cost 40 points.</p>
+      </div>
+    </div>
+    <p class="controls">MOUSE — click blanks and vowels &nbsp;·&nbsp; KEYBOARD — A E I O U fill · ← → move · ⌫ clear · H hint</p>
+    <button id="start-btn" class="big-btn">▶&nbsp; START THE CASE</button>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <!-- A case in progress. -->
+  <section id="screen-play" class="screen" style="display:none">
+    <div class="hud">
+      <div id="hud-round" class="hud-item">WORD 1 / 10</div>
+      <div class="timer-wrap">
+        <div id="timer-fill" class="timer-fill"></div>
+        <div id="timer-text" class="timer-text">30s</div>
+      </div>
+      <div id="hud-score" class="hud-item">SCORE 0</div>
+      <div id="hud-streak" class="hud-item">STREAK —</div>
+      <div id="hud-hearts" class="hud-item hearts">♥ ♥ ♥</div>
+      <button id="sound-btn" class="sound-btn">🔊 SOUND ON</button>
+    </div>
+    <div class="clue-card">
+      <div class="clue-label">CLUE</div>
+      <div id="clue" class="clue-text"></div>
+    </div>
+    <div id="tiles" class="tiles"></div>
+    <div class="vowel-row">
+      <div id="vowels" class="vowels"></div>
+      <button id="clear-btn" class="tool-btn">⌫ CLEAR</button>
+      <button id="hint-btn" class="tool-btn">💡 HINT −40</button>
+    </div>
+    <div id="feedback" class="feedback" style="display:none">
+      <div id="feedback-title" class="feedback-title"></div>
+      <div id="feedback-detail" class="feedback-detail"></div>
+      <button id="next-btn" class="big-btn small">NEXT WORD →</button>
+    </div>
+    <p class="foot-note">The twist: you never type a whole word — you only ever place vowels.</p>
+  </section>
+
+  <!-- The verdict of a case. -->
+  <section id="screen-end" class="screen" style="display:none">
+    <h2 id="end-title" class="won">CASE CLOSED!</h2>
+    <p id="end-story" class="end-story"></p>
+    <div class="stats">
+      <div class="stat"><div class="stat-value" id="stat-words">0 / 10</div><div class="stat-label">WORDS RESCUED</div></div>
+      <div class="stat"><div class="stat-value" id="stat-streak">×0</div><div class="stat-label">BEST STREAK</div></div>
+      <div class="stat"><div class="stat-value" id="stat-accuracy">100%</div><div class="stat-label">ACCURACY</div></div>
+      <div class="stat"><div class="stat-value" id="stat-hints">0</div><div class="stat-label">HINTS USED</div></div>
+    </div>
+    <div id="end-score" class="end-score">FINAL SCORE 0</div>
+    <div id="end-best" class="best-line"></div>
+    <button id="again-btn" class="big-btn">↻&nbsp; PLAY AGAIN</button>
+  </section>
+
+</div>
+<script src="./src/config.js"></script>
+<script src="./src/random.js"></script>
+<script src="./src/words.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/game.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
